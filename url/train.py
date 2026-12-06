@@ -14,7 +14,7 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
-from feature_extraction import (
+from url.feature_extraction import (
     extract_features,
     FEATURE_NAMES,
     get_hostname

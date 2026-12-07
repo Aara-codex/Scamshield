@@ -106,3 +106,47 @@ button:hover {
         margin: 5px 0;
     }
 }
+/* Audio Scanner */
+
+#audioFile {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+#audioFileName {
+    font-size: 14px;
+    margin: 10px 0;
+    color: #555;
+}
+
+#audioTranscript {
+    width: 100%;
+    min-height: 100px;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    resize: vertical;
+}
+
+#uploadAudio {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#uploadAudio:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#audioStatus {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}

@@ -5,3 +5,6 @@ pandas==3.1.2
 scikit-learn==1.9.1
 joblib==1.6.0
 tldextract
+faster-whisper==1.2.1
+av==18.1.0
+python-multipart

@@ -1,13 +1,14 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from backend.services.text_service import check_text as run_text_check
+from backend.services.audio_service import transcribe_audio
+from url.predict import predict_url
 
 app = FastAPI(title="ScamShield AI")
 
-# Allow the local frontend to communicate with the backend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -22,60 +23,47 @@ app.add_middleware(
 )
 
 
-# Request models
 class TextCheckRequest(BaseModel):
     text: str
 
 
-# Home route
+class URLCheckRequest(BaseModel):
+    url: str
+
+
 @app.get("/")
 def home():
     return {"status": "ScamShield running"}
 
 
-# Health check
 @app.get("/health")
 def health():
     return {"status": "healthy"}
 
 
-# Text detection API
 @app.post("/api/check-text")
 def api_check_text(request: TextCheckRequest):
     return run_text_check(request.text)
 
 
-# Legacy text endpoint
+@app.post("/api/check-url")
+def api_check_url(request: URLCheckRequest):
+    try:
+        return predict_url(request.url)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+
+
+@app.post("/api/transcribe-audio")
+def api_transcribe_audio(file: UploadFile = File(...)):
+    try:
+        return transcribe_audio(file)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+    finally:
+        file.file.close()
+
+
 @app.post("/check-text")
 def legacy_check_text(message: str):
     return run_text_check(message)
-
-
-# Temporary URL baseline — NOT the trained URL ML model
-BAD_URL_HINTS = [
-    "bit.ly",
-    "tinyurl",
-    ".xyz",
-    ".top",
-    "login-",
-    "-verify",
-]
-
-
-@app.post("/check-url")
-def check_url(url: str):
-    hits = [
-        hint for hint in BAD_URL_HINTS
-        if hint in url.lower()
-    ]
-
-    if not url.lower().startswith("https://"):
-        hits.append("no https")
-
-    score = min(100, len(hits) * 35)
-
-    return {
-        "verdict": "Suspicious" if score >= 35 else "Looks OK",
-        "risk_score": score,
-        "triggers": hits,
-    }

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ScamShield AI</h1>
+        <p>Protect yourself from online scams.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Text Scanner</h2>
+            <textarea id="messageInput" placeholder="Enter message"></textarea>
+            <button id="analyzeText">Analyze Message</button>
+        </section>
+
+        <section>
+            <h2>URL Scanner</h2>
+            <input id="urlInput" type="url" placeholder="Enter URL">
+            <button id="analyzeUrl">Analyze URL</button>
+        </section>
+
+        <section>
+            <h2>Voice Scanner</h2>
+            <button id="startListening">Start Listening</button>
+            <button id="stopListening">Stop Listening</button>
+            <p id="voiceStatus">Ready</p>
+            <textarea id="transcript" placeholder="Voice transcript"></textarea>
+            <button id="analyzeTranscript">Analyze Transcript</button>
+        </section>
+
+        <section>
+            <h2>Scan Results</h2>
+            <p id="verdict">Verdict: Waiting</p>
+            <p id="riskLevel">Risk Level: --</p>
+            <p id="riskScore">Risk Score: --</p>
+            <p id="reasons">Reasons will appear here.</p>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script src="../voice/speech.js"></script>
+</body>
+</html>

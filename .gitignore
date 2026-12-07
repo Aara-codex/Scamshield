@@ -1,0 +1,14 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Dataset files
+url/dataset/
+
+# Mac system files
+.DS_Store
